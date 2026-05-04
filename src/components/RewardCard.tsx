@@ -16,9 +16,9 @@ export default function RewardCard({ id, title, subtitle, xp, image, type }: Rew
   return (
     <motion.div 
       whileTap={{ scale: 0.98 }}
-      className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)] hover:shadow-xl transition-all duration-300"
+      className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)] hover:shadow-xl transition-all duration-300 flex flex-col h-full"
     >
-      <div className="relative h-48 w-full">
+      <div className="relative h-48 w-full shrink-0">
         <img 
           src={image} 
           alt={title} 
@@ -28,15 +28,15 @@ export default function RewardCard({ id, title, subtitle, xp, image, type }: Rew
           <span className="text-xs font-bold text-secondary">{xp.toLocaleString()} XP</span>
         </div>
       </div>
-      <div className="p-5">
+      <div className="p-5 flex-1 flex flex-col">
         <div className="flex justify-between items-start mb-2">
           <div>
             <h3 className="text-lg font-bold text-on-surface tracking-tight">{title}</h3>
             <p className="text-sm text-on-surface-variant">{subtitle}</p>
           </div>
-          <Icon className="w-5 h-5 text-secondary" />
+          <Icon className="w-5 h-5 text-secondary shrink-0 ml-2" />
         </div>
-        <button className="w-full mt-4 py-3.5 bg-secondary hover:bg-primary text-white rounded-2xl font-bold text-sm transition-all shadow-md shadow-secondary/10">
+        <button className="w-full mt-auto py-3.5 bg-secondary hover:bg-primary text-white rounded-2xl font-bold text-sm transition-all shadow-md shadow-secondary/10">
           Redeem
         </button>
       </div>

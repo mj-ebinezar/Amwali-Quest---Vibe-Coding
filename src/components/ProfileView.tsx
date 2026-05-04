@@ -22,8 +22,9 @@ export default function ProfileView() {
       animate={{ opacity: 1, y: 0 }}
       className="pb-6"
     >
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
       {/* Profile Header section */}
-      <div className="flex flex-col items-center bg-white rounded-[32px] p-8 mb-6 border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)] relative overflow-hidden">
+      <div className="md:col-span-4 flex flex-col items-center bg-white rounded-[32px] p-8 mb-6 md:mb-0 border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)] relative overflow-hidden">
         {/* Background glow */}
         <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-primary/5 to-transparent"></div>
         
@@ -54,6 +55,7 @@ export default function ProfileView() {
         </div>
       </div>
 
+      <div className="md:col-span-8 flex flex-col gap-6">
       {/* Settings Menu */}
       <div className="bg-white rounded-[32px] p-3 border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)]">
         {menuItems.map((item, i) => (
@@ -73,10 +75,12 @@ export default function ProfileView() {
       </div>
       
       {/* Log Out Button */}
-      <div className="mt-6 px-2">
+      <div className="mt-2 px-2">
         <button className="w-full py-4 text-error bg-error/5 hover:bg-error/10 font-bold rounded-2xl transition-colors active:scale-[0.98]">
           Log Out
         </button>
+      </div>
+      </div>
       </div>
     </motion.div>
   );

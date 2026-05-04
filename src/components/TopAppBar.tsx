@@ -3,7 +3,7 @@ import { Bell } from 'lucide-react';
 export default function TopAppBar() {
   return (
     <header id="top-app-bar" className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100 shadow-[0_4px_20px_-2px_rgba(0,85,170,0.05)]">
-      <div className="flex justify-between items-center px-5 h-16 w-full max-w-md mx-auto">
+      <div className="flex justify-between items-center px-5 md:px-8 h-16 w-full max-w-md md:max-w-7xl mx-auto">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
             <img 

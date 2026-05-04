@@ -37,10 +37,10 @@ export default function GoalDetailView({ goal, onBack }: Props) {
         </button>
       </div>
 
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col md:flex-row items-center md:items-start md:justify-center gap-8 md:gap-16 max-w-5xl mx-auto mt-4 px-4 w-full">
         {/* Progress Circle & Image */}
-        <div className="relative w-72 h-72 mb-6">
-          <svg className="w-full h-full transform -rotate-90 drop-shadow-sm" viewBox="0 0 260 260">
+        <div className="relative w-72 h-72 mb-6 md:mb-0 shrink-0 mx-auto md:mx-0 flex items-center justify-center">
+          <svg className="w-full h-full transform -rotate-90 drop-shadow-sm absolute inset-0" viewBox="0 0 260 260">
             <circle 
               cx="130" cy="130" r="120" 
               fill="transparent" 
@@ -59,17 +59,18 @@ export default function GoalDetailView({ goal, onBack }: Props) {
             />
           </svg>
           
-          <div className="absolute inset-0 m-auto w-[210px] h-[210px] rounded-full overflow-hidden border-8 border-transparent shadow-[inset_0_4px_20px_rgba(0,0,0,0.1)] bg-surface">
+          <div className="relative z-10 w-[210px] h-[210px] rounded-full overflow-hidden border-8 border-transparent shadow-[inset_0_4px_20px_rgba(0,0,0,0.1)] bg-surface">
              <img src={goal.image} alt={goal.title} className="w-full h-full object-cover" />
           </div>
 
-          <div className="absolute top-2 right-4 bg-[#00c875] text-white px-3 py-1 rounded-full font-bold text-xs shadow-md border-2 border-white tracking-wide">
+          <div className="absolute top-2 right-4 z-20 bg-[#00c875] text-white px-3 py-1 rounded-full font-bold text-xs shadow-md border-2 border-white tracking-wide">
             {progressPercent.toFixed(0)}% READY
           </div>
         </div>
 
+        <div className="flex-1 w-full text-center md:text-left flex flex-col md:items-start items-center">
         {/* Title and Amounts */}
-        <h2 className="text-2xl font-black text-on-surface uppercase tracking-tight mb-2">
+        <h2 className="text-2xl md:text-4xl font-black text-on-surface uppercase tracking-tight mb-2">
           {goal.title}
         </h2>
         <div className="flex items-baseline gap-2 mb-6">
@@ -108,6 +109,7 @@ export default function GoalDetailView({ goal, onBack }: Props) {
           <div className="font-bold text-[#00c875] text-[15px]">
             +50 XP
           </div>
+        </div>
         </div>
       </div>
     </motion.div>

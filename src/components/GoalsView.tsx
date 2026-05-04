@@ -15,7 +15,7 @@ export default function GoalsView() {
       icon: Laptop,
       color: 'text-blue-500',
       bg: 'bg-blue-50',
-      image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=600',
+      image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&h=650&w=940',
       xpReward: 500,
     },
     {
@@ -26,7 +26,7 @@ export default function GoalsView() {
       icon: Plane,
       color: 'text-purple-500',
       bg: 'bg-purple-50',
-      image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=600',
+      image: 'https://images.pexels.com/photos/161164/fuji-mountain-fuji-japan-161164.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       xpReward: 1000,
     },
     {
@@ -37,7 +37,7 @@ export default function GoalsView() {
       icon: Gamepad2,
       color: 'text-green-500',
       bg: 'bg-green-50',
-      image: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&q=80&w=600',
+      image: 'https://images.pexels.com/photos/13401569/pexels-photo-13401569.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
       xpReward: 250,
       completed: false,
     }
@@ -51,19 +51,19 @@ export default function GoalsView() {
     <motion.div 
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="pb-6"
+      className="pb-6 h-full"
     >
       <div className="flex justify-between items-end mb-6 px-2">
         <div>
           <h2 className="text-2xl font-bold text-on-surface mb-1 tracking-tight">Your Goals</h2>
           <p className="text-sm font-medium text-on-surface-variant">You have saved <span className="font-bold text-primary">AED 8,400</span></p>
         </div>
-        <button className="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(0,85,170,0.25)] hover:bg-primary-container transition-all active:scale-95">
+        <button className="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(0,85,170,0.25)] hover:bg-primary-container transition-all active:scale-95 shrink-0">
           <Plus className="w-6 h-6 outline-2" />
         </button>
       </div>
       
-      <div className="space-y-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch auto-rows-fr">
         {goals.map(goal => {
           const progress = Math.min((goal.saved / goal.target) * 100, 100);
           
@@ -71,7 +71,7 @@ export default function GoalsView() {
             <div 
               key={goal.id} 
               onClick={() => setSelectedGoal(goal)}
-              className={`cursor-pointer group bg-white rounded-[24px] p-5 border shadow-[0_8px_30px_rgba(0,85,170,0.04)] hover:shadow-lg transition-all duration-300 ${
+              className={`cursor-pointer group bg-white rounded-[24px] p-5 border shadow-[0_8px_30px_rgba(0,85,170,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col h-full ${
                 goal.completed ? 'border-green-100 shadow-green-500/5' : 'border-slate-100'
               }`}
             >
@@ -92,7 +92,7 @@ export default function GoalsView() {
                 )}
               </div>
               
-              <div className="relative h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+              <div className="relative h-2.5 w-full bg-slate-100 rounded-full overflow-hidden mt-auto mb-4">
                 <div 
                   className={`absolute top-0 left-0 h-full rounded-full transition-all duration-1000 ${
                     goal.completed ? 'bg-green-500' : 'bg-primary'
@@ -101,7 +101,7 @@ export default function GoalsView() {
                 />
               </div>
               
-              <div className="mt-4 flex justify-between items-center text-[11px] font-extrabold tracking-wide uppercase">
+              <div className="flex justify-between items-center text-[11px] font-extrabold tracking-wide uppercase">
                 <span className={goal.completed ? 'text-green-600' : 'text-primary'}>
                   {progress.toFixed(0)}% Completed
                 </span>

@@ -47,8 +47,8 @@ export default function QuestsView() {
       animate={{ opacity: 1, y: 0 }}
       className="pb-6"
     >
-      <div className="mb-6 bg-white rounded-[24px] p-6 border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)]">
-        <div className="flex items-center gap-4 mb-4">
+      <div className="mb-6 bg-white rounded-[24px] p-6 border border-slate-100 shadow-[0_8px_30px_rgba(0,85,170,0.04)] flex flex-col md:flex-row md:items-center gap-6">
+        <div className="flex-1 flex items-center gap-4">
           <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center shadow-inner">
             <Trophy className="w-6 h-6 text-primary" />
           </div>
@@ -57,20 +57,23 @@ export default function QuestsView() {
             <p className="text-sm text-on-surface-variant font-medium">Ends in 3 days</p>
           </div>
         </div>
-        <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-2">
-          <div className="bg-primary h-full w-1/3 rounded-full" />
+        <div className="flex-1 w-full md:max-w-sm">
+          <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-2">
+            <div className="bg-primary h-full w-1/3 rounded-full" />
+          </div>
+          <p className="text-xs text-right text-on-surface-variant font-bold">1 of 3 completed</p>
         </div>
-        <p className="text-xs text-right text-on-surface-variant font-bold">1 of 3 completed</p>
       </div>
 
-      <div className="space-y-4">
-        <h3 className="font-bold text-on-surface px-2 text-lg">Active Quests</h3>
+      <div className="flex flex-col">
+        <h3 className="font-bold text-on-surface px-2 text-lg mb-4">Active Quests</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {quests.map(quest => (
           <div 
             key={quest.id} 
-            className="group bg-white rounded-[24px] p-5 border border-slate-100 shadow-[0_4px_20px_-2px_rgba(0,85,170,0.03)] hover:shadow-lg transition-all duration-300"
+            className="group bg-white rounded-[24px] p-5 border border-slate-100 shadow-[0_4px_20px_-2px_rgba(0,85,170,0.03)] hover:shadow-lg transition-all duration-300 h-full flex flex-col"
           >
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-4 flex-1">
               <div className={`w-12 h-12 ${quest.bg} rounded-2xl flex items-center justify-center shrink-0`}>
                 <quest.icon className={`w-6 h-6 ${quest.color}`} />
               </div>
@@ -98,6 +101,7 @@ export default function QuestsView() {
             </div>
           </div>
         ))}
+        </div>
       </div>
     </motion.div>
   );

@@ -14,6 +14,7 @@ import BottomNav from './components/BottomNav';
 import QuestsView from './components/QuestsView';
 import GoalsView from './components/GoalsView';
 import ProfileView from './components/ProfileView';
+import DesktopSidebar from './components/DesktopSidebar';
 
 const REWARDS = [
   {
@@ -46,11 +47,14 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-surface flex flex-col">
       <TopAppBar />
       
-      <main className="pt-24 pb-32 px-5 max-w-md mx-auto">
-        {activeTab === 'Store' ? (
+      <div className="flex w-full max-w-md md:max-w-7xl mx-auto flex-1 pt-16">
+        <DesktopSidebar activeTab={activeTab} onSelectTab={setActiveTab} />
+        
+        <main className="flex-1 w-full pb-32 md:pb-12 pt-8 px-5 md:px-8 lg:px-12 transition-all min-w-0 overflow-x-hidden">
+          {activeTab === 'Store' ? (
           <>
             <PointsWallet />
             
@@ -59,7 +63,7 @@ export default function App() {
               onSelectCategory={setActiveCategory} 
             />
             
-            <div id="rewards-grid" className="grid grid-cols-1 gap-6">
+            <div id="rewards-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredRewards.map(reward => (
                 <RewardCard key={reward.id} {...reward} />
               ))}
@@ -86,6 +90,7 @@ export default function App() {
           </div>
         )}
       </main>
+      </div>
 
       <BottomNav 
         activeTab={activeTab} 

@@ -7,7 +7,7 @@ interface CategoryTabsProps {
 
 export default function CategoryTabs({ activeCategory, onSelectCategory }: CategoryTabsProps) {
   return (
-    <section id="category-tabs" className="mb-6 overflow-x-auto no-scrollbar flex gap-3 pb-2 -mx-5 px-5">
+    <section id="category-tabs" className="mb-6 overflow-x-auto no-scrollbar flex gap-3 pb-2 -mx-5 px-5 md:mx-0 md:px-0">
       {CATEGORIES.map((category) => {
         const isActive = activeCategory === category;
         return (
