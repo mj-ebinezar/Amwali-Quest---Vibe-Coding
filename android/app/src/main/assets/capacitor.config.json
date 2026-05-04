@@ -1,0 +1,6 @@
+{
+	"appId": "com.amwali.app",
+	"appName": "Amwali",
+	"webDir": "dist",
+	"bundledWebRuntime": false
+}
