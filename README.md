@@ -111,6 +111,18 @@ This approach enables faster development cycles while maintaining near-native pl
 
 ***
 
+## 🎥 UI Demos & Videos
+
+Watch how Amwali Quest feels in action:
+
+*(Replace these placeholders with your actual video links, or drag and drop your video files here if uploading to GitHub directly)*
+
+<video src="YOUR_STORE_DEMO_VIDEO.mp4" controls width="100%"></video>
+<br/>
+<video src="YOUR_GOALS_DEMO_VIDEO.mp4" controls width="100%"></video>
+
+***
+
 ## Summary
 
 Amwali Quest combines **fintech, gamification, and AI-assisted development** to create a scalable, engaging financial experience. By leveraging modern React architecture, CapacitorJS, and multiple AI tools and models, the project demonstrates an efficient, future-ready approach to product design and cross-platform delivery.
