@@ -44,12 +44,12 @@ export default function ProfileView() {
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3 w-full mt-8">
           {stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center justify-center bg-surface p-3 rounded-[20px] border border-slate-50">
-              <div className={`w-10 h-10 ${stat.bg} rounded-xl flex items-center justify-center mb-2`}>
-                <stat.icon className={`w-5 h-5 ${stat.color}`} />
+            <div key={i} className="flex flex-col items-center bg-surface py-4 px-2 rounded-[20px] border border-slate-50">
+              <div className={`w-12 h-12 ${stat.bg} rounded-full flex items-center justify-center mb-3`}>
+                <stat.icon className={`w-6 h-6 ${stat.color}`} />
               </div>
-              <span className="text-[15px] font-bold text-on-surface">{stat.value}</span>
-              <span className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-0.5">{stat.label}</span>
+              <span className="text-lg font-bold text-on-surface leading-none mb-1.5 text-center">{stat.value}</span>
+              <span className="text-[10px] uppercase tracking-widest font-bold text-slate-400 text-center leading-tight break-words">{stat.label}</span>
             </div>
           ))}
         </div>

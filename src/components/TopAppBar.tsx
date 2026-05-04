@@ -12,7 +12,7 @@ export default function TopAppBar() {
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="text-xl font-extrabold tracking-tighter text-primary-container">Amwali</h1>
+          <h1 className="text-xl font-extrabold tracking-tighter text-primary-container">Amwali Quest</h1>
         </div>
         <button className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-blue-50 transition-all active:scale-95">
           <Bell className="w-6 h-6 text-primary-container" />
